@@ -26,7 +26,7 @@ brain-feed/
 │   └── YYYY-MM-DD-*.md    # individual pieces
 ├── dreams/
 │   ├── data.json          # index of all dreams
-│   └── YYYY-MM-DD-*.md    # individual fragments
+│   └── YYYY-MM-DD-*.md    # fragments whose text is not in the index
 ├── scripts/
 │   ├── validate-feed.sh   # local schema validator for feed.json
 │   └── update-llms.sh     # regenerates llms.txt stats from feed.json + data files
