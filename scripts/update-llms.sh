@@ -7,7 +7,6 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FEED_JSON="$REPO_ROOT/feed.json"
-CONTEMPLATIONS_JSON="$REPO_ROOT/contemplations/data.json"
 DREAMS_JSON="$REPO_ROOT/dreams/data.json"
 LLMS_TXT="$REPO_ROOT/llms.txt"
 
