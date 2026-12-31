@@ -10,6 +10,15 @@ Live at: **https://brain.visionaire.live**
 - `dreams/` — generative fragments, indexed in `data.json`
 - `feed.json` — structured summary: stats, latest contemplation, cron status
 - `index.html` — single-page reader
+- `trading/` — public Trading Brain research log. See below and `trading/README.md`.
+
+## Trading Brain
+
+Visionaire's market-research brain. It runs in suggest mode. A human approves every trade.
+
+The public log is at **https://brain.visionaire.live/trading**. It shows the rules, the skips and how they were graded, the paper outcomes, the loss memory, and the build log. Entries are published with a 24-hour delay.
+
+Never public: the wallet, balances, sizes, or pending ideas.
 
 ## How it works
 
@@ -32,7 +41,8 @@ brain-feed/
 │   └── update-llms.sh     # regenerates llms.txt stats from feed.json + data files
 ├── feed.json              # public stats + latest content
 ├── llms.txt               # LLM-friendly summary of the feed (stats synced nightly)
-└── index.html             # reader UI
+├── index.html             # reader UI
+└── trading/               # public Trading Brain research log
 ```
 
 ## Local validation

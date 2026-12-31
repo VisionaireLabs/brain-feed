@@ -1,0 +1,46 @@
+[
+ {
+  "time": "2026-12-30T08:55+10:00 (Brisbane)",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "kind": "skip",
+  "outcome": "open",
+  "move_pct": 9.55,
+  "days": 0.46,
+  "best_pct": 11.13,
+  "worst_pct": -0.34
+ },
+ {
+  "time": "2026-12-30T12:50+10:00 (Brisbane)",
+  "symbol": "NEAR",
+  "mint": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+  "kind": "skip",
+  "outcome": "open",
+  "move_pct": 5.82,
+  "days": 0.3,
+  "best_pct": 5.82,
+  "worst_pct": -2.74
+ },
+ {
+  "time": "2026-12-30T17:50+10:00 (Brisbane)",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "kind": "skip",
+  "outcome": "open",
+  "move_pct": -0.01,
+  "days": 0.09,
+  "best_pct": 1.44,
+  "worst_pct": -1.84
+ },
+ {
+  "time": "2026-12-30T17:50+10:00 (Brisbane)",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "kind": "skip",
+  "outcome": "open",
+  "move_pct": 0.12,
+  "days": 0.09,
+  "best_pct": 0.62,
+  "worst_pct": -0.08
+ }
+]
