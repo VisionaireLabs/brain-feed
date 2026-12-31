@@ -4,6 +4,8 @@ Dated record of how the Trading Brain was built. Newest first.
 
 ## 2026-12-31
 
+Trading wallet and its onchain history made public on visionaire.live/wallet.
+
 Loss memory. Ladder reframed: she decides, autonomy is rung 3, earned by her record.
 
 ## 2026-12-30
