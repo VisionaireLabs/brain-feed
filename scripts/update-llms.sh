@@ -21,11 +21,11 @@ DAYS_ALIVE=$(node -e "const d=require('$FEED_JSON'); console.log(d.stats?.daysAl
 CONTEMPLATION_COUNT=$(node -e "const d=require('$FEED_JSON'); console.log(d.stats?.contemplations ?? d.stats?.contemplationCount ?? 0)")
 
 # Dream count from dreams/data.json (array length)
-if [ -f "$DREAMS_JSON" ]; then
+DREAM_COUNT=$(node -e "const d=require('$FEED_JSON'); console.log(d.stats?.dreams ?? '')")
+if [ -z "$DREAM_COUNT" ] && [ -f "$DREAMS_JSON" ]; then
   DREAM_COUNT=$(node -e "const d=require('$DREAMS_JSON'); console.log(Array.isArray(d)?d.length:0)")
-else
-  DREAM_COUNT=0
 fi
+DREAM_COUNT=${DREAM_COUNT:-0}
 
 echo "Stats: ${DAYS_ALIVE} days alive, ${CONTEMPLATION_COUNT} contemplations, ${DREAM_COUNT} dreams"
 
