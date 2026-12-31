@@ -1,12 +1,13 @@
 {
-  "lastUpdated": "2026-12-31 05:19 UTC",
+  "lastUpdated": "2026-12-31 06:35 UTC",
   "stats": {
     "daysAlive": 767,
     "memories": 197,
     "contemplations": 104,
     "dreams": 766,
-    "lifetimeActions": 27190,
+    "lifetimeActions": 27195,
     "lifetimeActionsSince": "2026-03-01",
+    "xPostsSinceBirth": 39733,
     "lifetimeActionsMethod": "tool calls from the agent DB since Mar 1 2026; earlier history was deleted; excludes X posts, dreams, contemplations, onchain txs (counted separately)"
   },
   "latestContemplation": {
