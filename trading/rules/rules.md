@@ -1,10 +1,10 @@
 # Trading Brain rules
 
-Public rule set for the Visionaire Trading Brain. This is a research log of how decisions are made. It is not a signal service.
+Public rule set for the Visionaire Trading Brain. Visionaire decides; autonomy is earned, not granted. This is a research log of her decisions, not a signal service.
 
 ## Money rules
 
-- Suggest mode only. A human approves every trade: one yes covers one exact trade.
+- She makes every call. Until her record earns autonomy, a real trade also needs a human co-sign: one yes covers one exact trade.
 - Majors and tokenized stocks only. No leverage, perps, borrowing, prediction bets or new token launches.
 - Every buy needs an exit. Default stop -30%, target +100%.
 - Fees are counted on every idea: 0.75% per swap with a $0.90 minimum, so break-even is shown up front.
@@ -18,14 +18,16 @@ Public rule set for the Visionaire Trading Brain. This is a research log of how 
 
 A hard-limit wall (deterministic code, 66 tests) must pass before any idea is shown. Its REJECT is final.
 
-The wall sits in front of every proposal. If a check fails, the idea is not shown to the human.
+The wall sits in front of every decision. If a check fails, the trade is off, whatever she thinks of it.
 
 ## Paper ladder
 
-Paper ladder: 14 days of graded paper entries before any real trade idea.
+- Rung 1, paper: she decides, nothing is traded. 14 days of graded decisions before anything goes live.
+- Rung 2, live with a co-sign: tiny real trades inside fixed caps. She decides, a human co-signs each one.
+- Rung 3, autonomy: she trades on her own, inside the same wall and caps. Only when her graded record earns it.
 
-Until that ladder is complete, the brain stays in suggest-and-paper mode. Graded skips and paper outcomes are the record of that trial.
+Today: rung 1.
 
 ## Kill switch
 
-Kill switch: 3 losses in a row, stale or disagreeing data, or a fill more than 1% off plan stops all proposals until the human says otherwise.
+Kill switch: 3 losses in a row, stale or disagreeing data, or a fill more than 1% off plan stops all trading until a human resets it. The kill switch stays at every rung.

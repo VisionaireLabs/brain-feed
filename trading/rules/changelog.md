@@ -4,7 +4,7 @@ Dated record of how the Trading Brain was built. Newest first.
 
 ## 2026-12-31
 
-Loss memory.
+Loss memory. Ladder reframed: she decides, autonomy is rung 3, earned by her record.
 
 ## 2026-12-30
 

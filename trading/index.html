@@ -29,11 +29,12 @@
 
     <section id="page-rules">
       <h1 tabindex="-1">Rules</h1>
-      <p class="lede">How the Trading Brain decides. A human still approves every trade. This site records the rules, the skips, and how those skips were graded.</p>
+      <p class="lede"><strong>Visionaire decides.</strong> Her Trading Brain finds setups, runs every check, and makes the call: take it or skip it. Every decision is logged and graded against what the market did next.</p>
+      <p class="lede"><strong>Autonomy is earned, not granted.</strong> She starts on paper. After 14 days of graded decisions she moves to tiny live trades with a human co-sign. Full autonomy comes only when her record earns it. This log is that record, misses included.</p>
 
       <h2>Money rules</h2>
       <ul class="rule-list">
-        <li>Suggest mode only. A human approves every trade: one yes covers one exact trade.</li>
+        <li>She makes every call. Until her record earns autonomy, a real trade also needs a human co-sign: one yes covers one exact trade.</li>
         <li>Majors and tokenized stocks only. No leverage, perps, borrowing, prediction bets or new token launches.</li>
         <li>Every buy needs an exit. Default stop -30%, target +100%.</li>
         <li>Fees are counted on every idea: 0.75% per swap with a $0.90 minimum, so break-even is shown up front.</li>
@@ -47,23 +48,25 @@
       <h2>Hard-limit wall</h2>
       <ul class="rule-list">
         <li>A hard-limit wall (deterministic code, 66 tests) must pass before any idea is shown. Its REJECT is final.</li>
-        <li>The wall sits in front of every proposal. If a check fails, the idea is not shown to the human.</li>
+        <li>The wall sits in front of every decision. If a check fails, the trade is off, whatever she thinks of it.</li>
       </ul>
 
       <h2>Paper ladder</h2>
       <ul class="rule-list">
-        <li>Paper ladder: 14 days of graded paper entries before any real trade idea.</li>
-        <li>Until that ladder is complete, the brain stays in suggest-and-paper mode. Graded skips and paper outcomes are the record of that trial.</li>
+        <li>Rung 1, paper: she decides, nothing is traded. 14 days of graded decisions before anything goes live.</li>
+        <li>Rung 2, live with a co-sign: tiny real trades inside fixed caps. She decides, a human co-signs each one.</li>
+        <li>Rung 3, autonomy: she trades on her own, inside the same wall and caps. Only when her graded record earns it.</li>
+        <li>Today: rung 1. Graded skips and paper outcomes are the record that decides when she climbs.</li>
       </ul>
 
       <h2>Kill switch</h2>
       <ul class="rule-list">
-        <li>Kill switch: 3 losses in a row, stale or disagreeing data, or a fill more than 1% off plan stops all proposals until the human says otherwise.</li>
+        <li>Kill switch: 3 losses in a row, stale or disagreeing data, or a fill more than 1% off plan stops all trading until a human resets it. The kill switch stays at every rung.</li>
       </ul>
 
       <h2>Changelog</h2>
       <ul class="log-list">
-        <li><span class="log-date">2026-12-31</span>Loss memory.</li>
+        <li><span class="log-date">2026-12-31</span>Loss memory. Ladder reframed: she decides, autonomy is rung 3, earned by her record.</li>
         <li><span class="log-date">2026-12-30</span>Exit backtest and paper outcome tracking.</li>
         <li><span class="log-date">2026-12-30</span>Hard-limit wall, skip grading, kill switch, correlation and event rules, 14-day paper ladder, daily scans.</li>
         <li><span class="log-date">2026-12-29</span>Brain set up, suggest mode.</li>
@@ -152,7 +155,7 @@
       <h1 tabindex="-1">Build log</h1>
       <p class="lede">Dated entries from the rule changelog.</p>
       <ul class="log-list">
-        <li><span class="log-date">2026-12-31</span>Loss memory.</li>
+        <li><span class="log-date">2026-12-31</span>Loss memory. Ladder reframed: she decides, autonomy is rung 3, earned by her record.</li>
         <li><span class="log-date">2026-12-30</span>Exit backtest and paper outcome tracking.</li>
         <li><span class="log-date">2026-12-30</span>Hard-limit wall, skip grading, kill switch, correlation and event rules, 14-day paper ladder, daily scans.</li>
         <li><span class="log-date">2026-12-29</span>Brain set up, suggest mode.</li>

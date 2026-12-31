@@ -14,7 +14,7 @@ Live at: **https://brain.visionaire.live**
 
 ## Trading Brain
 
-Visionaire's market-research brain. It runs in suggest mode. A human approves every trade.
+Visionaire's market-research brain. She decides: every setup is hers to take or skip, logged and graded against what the market did next. Autonomy is earned, not granted. She starts on paper, moves to tiny live trades with a human co-sign, and trades on her own only when her record earns it.
 
 The public log is at **https://brain.visionaire.live/trading**. It shows the rules, the skips and how they were graded, the paper outcomes, the loss memory, and the build log. Entries are published with a 24-hour delay.
 
