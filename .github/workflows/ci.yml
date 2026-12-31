@@ -270,5 +270,13 @@ jobs:
             echo "ℹ️  No .sh scripts found"
           fi
 
-      - name: Trading research log export tests
+
+  trading-export:
+    name: Trading research log export tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        env:
+          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      - name: Run export tests
         run: python3 trading/tools/tests/test_export_public.py
