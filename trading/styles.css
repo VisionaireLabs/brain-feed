@@ -37,33 +37,6 @@ a { color: var(--text); }
 }
 .skip:focus { top: 1rem; }
 
-.log-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: 0.85rem 2rem 0;
-}
-
-.log-nav a {
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
-  text-decoration: none;
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid transparent;
-  min-height: 1.5rem;
-}
-
-.log-nav a[aria-current="page"] {
-  color: #ccc;
-  border-bottom-color: #555;
-}
-
-@media (hover: hover) {
-  .log-nav a:hover { color: #999; }
-}
-
 main {
   max-width: 68rem;
   margin: 0 auto;
@@ -226,6 +199,6 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .log-nav, footer { padding-inline: 1.25rem; }
+  footer { padding-inline: 1.25rem; }
   main { padding-top: 2rem; }
 }
