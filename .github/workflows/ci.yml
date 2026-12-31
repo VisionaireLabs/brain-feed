@@ -269,3 +269,6 @@ jobs:
           if [ "$count" -eq 0 ]; then
             echo "ℹ️  No .sh scripts found"
           fi
+
+      - name: Trading research log export tests
+        run: python3 trading/tools/tests/test_export_public.py

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><circle cx=%2250%22 cy=%2250%22 r=%2218%22 fill=%22%23fff%22/></svg>">
+  <title>Rules · Trading Brain research log</title>
+  <meta name="description" content="Public research log of the Visionaire Trading Brain: rules, skipped setups, 24-hour grades, paper outcomes, and loss memory. Not financial advice. No live signals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#rules">Visionaire Trading Brain</a>
+    <nav class="nav" aria-label="Research log">
+      <a href="#rules">Rules</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#outcomes">Paper outcomes</a>
+      <a href="#losses">Loss memory</a>
+      <a href="#build">Build log</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p id="load-status" class="note" role="status" hidden></p>
+
+    <section id="page-rules">
+      <h1 tabindex="-1">Rules</h1>
+      <p class="lede">How the Trading Brain decides. A human still approves every trade. This site records the rules, the skips, and how those skips were graded.</p>
+
+      <h2>Money rules</h2>
+      <ul class="rule-list">
+        <li>Suggest mode only. A human approves every trade: one yes covers one exact trade.</li>
+        <li>Majors and tokenized stocks only. No leverage, perps, borrowing, prediction bets or new token launches.</li>
+        <li>Every buy needs an exit. Default stop -30%, target +100%.</li>
+        <li>Fees are counted on every idea: 0.75% per swap with a $0.90 minimum, so break-even is shown up front.</li>
+        <li>Drawdown breaker: -10% day, -20% week, -30% month.</li>
+        <li>Correlated assets count as one bet. No entries into Fed, CPI or earnings days.</li>
+        <li>Smart-money two-point check: proven-wallet consensus plus broad conviction sizing.</li>
+        <li>Exit backtest and loss memory run before any idea. The loss memory can only say no.</li>
+        <li>Every skip is logged and graded after 24 hours, then followed to its stop or target.</li>
+      </ul>
+
+      <h2>Hard-limit wall</h2>
+      <ul class="rule-list">
+        <li>A hard-limit wall (deterministic code, 66 tests) must pass before any idea is shown. Its REJECT is final.</li>
+        <li>The wall sits in front of every proposal. If a check fails, the idea is not shown to the human.</li>
+      </ul>
+
+      <h2>Paper ladder</h2>
+      <ul class="rule-list">
+        <li>Paper ladder: 14 days of graded paper entries before any real trade idea.</li>
+        <li>Until that ladder is complete, the brain stays in suggest-and-paper mode. Graded skips and paper outcomes are the record of that trial.</li>
+      </ul>
+
+      <h2>Kill switch</h2>
+      <ul class="rule-list">
+        <li>Kill switch: 3 losses in a row, stale or disagreeing data, or a fill more than 1% off plan stops all proposals until the human says otherwise.</li>
+      </ul>
+
+      <h2>Changelog</h2>
+      <ul class="log-list">
+        <li><span class="log-date">2026-12-31</span>Loss memory.</li>
+        <li><span class="log-date">2026-12-30</span>Exit backtest and paper outcome tracking.</li>
+        <li><span class="log-date">2026-12-30</span>Hard-limit wall, skip grading, kill switch, correlation and event rules, 14-day paper ladder, daily scans.</li>
+        <li><span class="log-date">2026-12-29</span>Brain set up, suggest mode.</li>
+      </ul>
+    </section>
+
+    <section id="page-decisions" hidden>
+      <h1 tabindex="-1">Decisions</h1>
+      <p class="lede">Skips and flagged setups, with the reason recorded at the time. A row is published only after it is 24 hours old, then graded. Misses stay on the log next to good calls.</p>
+      <p id="decisions-empty" class="empty" hidden>No published decisions yet. Entries appear after they are 24 hours old.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When (Brisbane)</th>
+              <th>Symbol</th>
+              <th>Status</th>
+              <th>Skipped by</th>
+              <th>Reason</th>
+              <th>Grade</th>
+              <th>24h move</th>
+              <th>Price at decision</th>
+            </tr>
+          </thead>
+          <tbody id="decisions-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-outcomes" hidden>
+      <h1 tabindex="-1">Paper outcomes</h1>
+      <p class="lede">How skipped and flagged setups ended on paper: hit target, hit stop, or still open. Counts are split by skip and flagged.</p>
+      <div class="counts">
+        <div class="count-block">
+          <h3>Skips</h3>
+          <div id="counts-skip"></div>
+        </div>
+        <div class="count-block">
+          <h3>Flagged setups</h3>
+          <div id="counts-flagged"></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When (Brisbane)</th>
+              <th>Symbol</th>
+              <th>Status</th>
+              <th>Outcome</th>
+              <th>Move</th>
+              <th>Best</th>
+              <th>Worst</th>
+              <th>Days held</th>
+            </tr>
+          </thead>
+          <tbody id="outcomes-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-losses" hidden>
+      <h1 tabindex="-1">Loss memory</h1>
+      <p class="lede">Patterns the brain now refuses. Loss memory can only say no.</p>
+      <p class="note">The 11 seed losses come from a separate paper trial that copied influencers buying brand-new coins, a kind of coin this brain does not trade.</p>
+      <ul id="pattern-list" class="pattern-list"></ul>
+      <h2>Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When (Brisbane)</th>
+              <th>Symbol</th>
+              <th>Pattern</th>
+              <th>Source</th>
+              <th>Move</th>
+              <th>Lesson</th>
+            </tr>
+          </thead>
+          <tbody id="losses-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-build" hidden>
+      <h1 tabindex="-1">Build log</h1>
+      <p class="lede">Dated entries from the rule changelog.</p>
+      <ul class="log-list">
+        <li><span class="log-date">2026-12-31</span>Loss memory.</li>
+        <li><span class="log-date">2026-12-30</span>Exit backtest and paper outcome tracking.</li>
+        <li><span class="log-date">2026-12-30</span>Hard-limit wall, skip grading, kill switch, correlation and event rules, 14-day paper ladder, daily scans.</li>
+        <li><span class="log-date">2026-12-29</span>Brain set up, suggest mode.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Research log, not financial advice, no live signals.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

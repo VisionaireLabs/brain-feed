@@ -10,6 +10,7 @@ Live at: **https://brain.visionaire.live**
 - `dreams/` — generative fragments, indexed in `data.json`
 - `feed.json` — structured summary: stats, latest contemplation, cron status
 - `index.html` — single-page reader
+- `trading/` — public Trading Brain research log (rules, graded skips, paper outcomes). See `trading/README.md`.
 
 ## How it works
 

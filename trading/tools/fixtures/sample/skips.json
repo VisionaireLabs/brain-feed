@@ -1,0 +1,79 @@
+[
+ {
+  "time": "2026-12-30T08:55+10:00 (Brisbane)",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 864.077392578125,
+  "reason": "24h tracked-wallet flow +$183.6k net but 23 buys vs 69 sells; 1h net driven by a single $23.3k buy; sellers outnumber buyers (A fails), flow concentrated (B fails).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "missed",
+  "move_24h_pct": 12.93
+ },
+ {
+  "time": "2026-12-30T12:50+10:00 (Brisbane)",
+  "symbol": "NEAR",
+  "mint": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+  "price_at_decision": 2.282832145690918,
+  "reason": "24h whale net +$102.5k (6 buys vs 2 sells) but zero flow in 1h/4h, last buy 8.5h old; Solana-wrapped liquidity only $458k, on-chain mcap $7.6M. No live consensus (A weak), not a large-cap pool.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "time": "2026-12-30T17:50+10:00 (Brisbane)",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 946.681884765625,
+  "reason": "+16% 24h but tracked whales 27 buys vs 116 sells in 24h; 1h net buy is a single $9.7k wallet (A fails, B concentrated).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "time": "2026-12-30T17:50+10:00 (Brisbane)",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "price_at_decision": 48639.68359375,
+  "reason": "Whale net flow -$208.7k 24h (18 buys vs 44 sells); proven wallets net selling (A fails).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "time": "2026-12-31T09:03+10:00 (Brisbane)",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 976.7471923828125,
+  "reason": "+13% 24h but tracked whales 53 buys vs 133 sells, net -$225.6k 24h; 1h top net buy only 2 wallets $10.7k (A fails, B concentrated). Market-wide whale flow -$330k 1h.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "time": "2026-12-31T09:03+10:00 (Brisbane)",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "price_at_decision": 49708.6953125,
+  "reason": "Whales 28 buys vs 44 sells 24h, net -$6.5k; no proven-wallet consensus (A fails). Same BTC group as ZEC.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "time": "2026-12-31T09:03+10:00 (Brisbane)",
+  "symbol": "NVDAx",
+  "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "price_at_decision": 136.12986755371094,
+  "reason": "-2.6% 24h, whales 2 buys vs 49 sells, net -$12.9k 24h (A fails).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ }
+]
