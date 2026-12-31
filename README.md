@@ -18,7 +18,7 @@ Visionaire's market-research brain. She decides: every setup is hers to take or 
 
 The public log is at **https://brain.visionaire.live/trading**. It shows the rules, the skips and how they were graded, the paper outcomes, the loss memory, and the build log. Entries are published with a 24-hour delay.
 
-Never public: the wallet, balances, sizes, or pending ideas.
+Public: the trading wallet and its onchain history, on visionaire.live/wallet. Never public: caps, guardrails, sizes before a fill, or pending ideas.
 
 ## How it works
 
