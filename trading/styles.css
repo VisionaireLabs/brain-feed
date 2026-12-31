@@ -41,7 +41,7 @@ a { color: var(--text); }
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  padding: 0.85rem 2rem 0;
+  padding: 0.85rem 32px 0;
 }
 
 .log-nav a {
@@ -225,7 +225,11 @@ footer {
   outline-offset: 3px;
 }
 
+@media (max-width: 680px) {
+  .log-nav { padding-left: 20px; padding-right: 20px; }
+}
+
 @media (max-width: 720px) {
-  .log-nav, footer { padding-inline: 1.25rem; }
+  footer { padding-inline: 1.25rem; }
   main { padding-top: 2rem; }
 }
