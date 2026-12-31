@@ -8,7 +8,7 @@ function pageFromHash() {
 function showPage(name) {
   for (const page of PAGES) {
     const section = document.getElementById(`page-${page}`);
-    const link = document.querySelector(`.nav a[href="#${page}"]`);
+    const link = document.querySelector(`.log-nav a[href="#${page}"]`);
     const active = page === name;
     section.hidden = !active;
     if (active) {

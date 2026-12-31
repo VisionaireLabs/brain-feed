@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+- **Shared brain header** on `/` and `/trading`: same Visionaire mark, pulse, and nav. The trading page shows a small `trading brain` label under the logo.
+- **Main stats row**: removed `the forest`; added `trade calls`, the count of published paper decisions in `trading/data/skips.json`.
+
 ### Added
 - **Trading Brain public research log** under `trading/`: allowlisted daily export, rules, and dashboard, served by GitHub Pages at `/trading`. The brain feed at the repo root is unchanged.
 
