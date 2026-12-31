@@ -4,12 +4,16 @@ This folder is the public research log for the Trading Brain. The rest of the re
 
 The Trading Brain runs on its own computer. That computer holds the real journal files. This repo only stores the allowlisted export.
 
+Live at: **https://brain.visionaire.live/trading**
+
+GitHub Pages publishes this folder from `main` as static files. The page reads `data/` from a relative path.
+
 ## Layout
 
 - `data/` published JSON, written only by the export script
-- `tools/` export script, tests, and the Vercel build helper
+- `tools/` export script and tests
 - `rules/` public rule set and dated changelog
-- `web/` static dashboard
+- `index.html` static dashboard
 
 ## Daily export
 
@@ -19,7 +23,7 @@ From the repo root:
 python3 trading/tools/export_public.py --journal /path/to/journal --out trading/data
 ```
 
-Then commit and push `trading/data` to `main`. Vercel rebuilds on each push.
+Then commit and push `trading/data` to `main`. GitHub Pages rebuilds from `main`.
 
 The export:
 
@@ -34,14 +38,6 @@ The export:
 
 ```bash
 python3 trading/tools/tests/test_export_public.py
-```
-
-## Dashboard
-
-The dashboard is static. Vercel builds it with:
-
-```bash
-python3 trading/tools/build_web.py
 ```
 
 Pages: Rules, Decisions, Paper outcomes, Loss memory, Build log.

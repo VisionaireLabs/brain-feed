@@ -21,21 +21,11 @@ function showPage(name) {
 }
 
 async function loadJson(name) {
-  const paths = [`data/${name}`, `../data/${name}`];
-  let lastError = null;
-  for (const path of paths) {
-    try {
-      const response = await fetch(path, { cache: "no-store" });
-      if (!response.ok) {
-        lastError = new Error(`${path} ${response.status}`);
-        continue;
-      }
-      return await response.json();
-    } catch (error) {
-      lastError = error;
-    }
+  const response = await fetch(`data/${name}`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`data/${name} ${response.status}`);
   }
-  throw lastError || new Error(`Unable to load ${name}`);
+  return response.json();
 }
 
 function fmtPct(value) {

@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- **Trading Brain public research log** under `trading/`: allowlisted daily export, rules, and dashboard. The brain feed at the repo root is unchanged.
+- **Trading Brain public research log** under `trading/`: allowlisted daily export, rules, and dashboard, served by GitHub Pages at `/trading`. The brain feed at the repo root is unchanged.
 
 ---
 

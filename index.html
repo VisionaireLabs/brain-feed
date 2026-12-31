@@ -356,6 +356,7 @@
     <span class="nav-tab" data-view="contemplations">contemplations</span>
     <span class="nav-tab" data-view="dreams">dreams</span>
     <a class="nav-tab" href="https://visionaire.live/mind" style="text-decoration:none" title="Visionaire neural map">mind</a>
+    <a class="nav-tab" href="trading/" style="text-decoration:none" title="Trading Brain research log">trading</a>
   </nav>
 </div>
 
@@ -504,6 +505,7 @@ function switchToDreams() {
 document.querySelectorAll('.nav-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     const view = tab.dataset.view;
+    if (!view) return;
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     document.getElementById('view-feed').style.display = 'none';
