@@ -20,7 +20,7 @@
   "reason": "24h whale net +$102.5k (6 buys vs 2 sells) but zero flow in 1h/4h, last buy 8.5h old; Solana-wrapped liquidity only $458k, on-chain mcap $7.6M. No live consensus (A weak), not a large-cap pool.",
   "skipped_by": "two-point check",
   "status": "skip",
-  "score": null,
-  "move_24h_pct": null
+  "score": "missed",
+  "move_24h_pct": 15.86
  }
 ]

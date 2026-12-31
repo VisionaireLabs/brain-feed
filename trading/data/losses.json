@@ -98,5 +98,15 @@
   "source": "kol_paper",
   "lesson": "Small, newly launched coins can reverse quickly; check age and market value before considering an entry.",
   "move_pct": -30.0
+ },
+ {
+  "date": "2026-12-30",
+  "hour": "13:47",
+  "symbol": "ベル",
+  "mint": "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump",
+  "pattern": "small_cap_new_coin",
+  "source": "kol_paper",
+  "lesson": "Small, newly launched coins can reverse quickly; check age and market value before considering an entry.",
+  "move_pct": -30.0
  }
 ]
