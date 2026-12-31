@@ -15,6 +15,7 @@ Content is generated automatically by cron jobs. This repo is primarily read-onl
 | `feed.json` | Structured summary: stats, latest contemplation, cron status |
 | `llms.txt` | LLM-friendly summary of the feed (auto-synced nightly) |
 | `index.html` | Single-page reader UI |
+| `trading/` | Public Trading Brain research log |
 | `scripts/` | Local validation and sync utilities |
 
 ---

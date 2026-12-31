@@ -16,7 +16,7 @@ Live at: **https://brain.visionaire.live**
 
 Visionaire's market-research brain. She decides: every setup is hers to take or skip, logged and graded against what the market did next. Autonomy is earned, not granted. She starts on paper, moves to tiny live trades with a human co-sign, and trades on her own only when her record earns it.
 
-The public log is at **https://brain.visionaire.live/trading**. It shows the rules, the skips and how they were graded, the paper outcomes, the loss memory, and the build log. Decisions are published daily. Real trades show on the public wallet (visionaire.live/wallet) the moment they settle onchain.
+The public log is at **https://brain.visionaire.live/trading**. It shows the rules, the skips and how they were graded, the paper outcomes, the loss memory, and the build log. A row is published only after it is 24 hours old. Real trades show on the public wallet (visionaire.live/wallet) the moment they settle onchain.
 
 Public: the trading wallet and its onchain history, on visionaire.live/wallet. Never public: caps, guardrails, sizes before a fill, or pending ideas.
 

@@ -11,6 +11,3 @@ Thumbs.db
 
 # Node (if any tooling is added)
 node_modules/
-
-# Local trading dashboard build leftovers
-trading/dist/
