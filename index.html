@@ -25,6 +25,7 @@
 <link rel="canonical" href="https://brain.visionaire.live/">
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="stylesheet" href="chrome.css">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
 
@@ -44,59 +45,6 @@
   }
 
   ::selection { background: #222; color: #fff; }
-
-  /* ── Top bar ── */
-  .topbar {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 32px;
-    border-bottom: 1px solid #111;
-  }
-
-  .topbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #ccc;
-    text-decoration: none;
-  }
-
-  .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: #000;
-    border-radius: 50%;
-    animation: breathe 3s ease-in-out infinite;
-  }
-
-  @keyframes breathe {
-    0%, 100% { background: #000; }
-    50% { background: #fff; }
-  }
-
-  .topbar-nav { display: flex; gap: 24px; }
-
-  .nav-tab {
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #444;
-    cursor: pointer;
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-    user-select: none;
-  }
-  .nav-tab:hover { color: #777; }
-  .nav-tab.active { color: #ccc; border-bottom-color: #555; }
 
   /* ── Views ── */
   #view-feed { display: block; flex: 1; overflow-y: auto; }
@@ -337,9 +285,6 @@
     .cont-layout { flex-direction: column; }
     .cont-reading { flex: 1; padding: 28px 20px; overflow-y: auto; }
     .cont-body { max-width: 100%; }
-    .topbar { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .topbar-nav { width: 100%; justify-content: space-between; gap: 12px; }
-    .nav-tab { letter-spacing: 1.5px; }
     .stats { gap: 10px; flex-wrap: nowrap; justify-content: space-between; }
     .container { padding: 40px 20px 60px; }
     .stat .val { font-size: 20px; }
@@ -349,16 +294,8 @@
 </head>
 <body>
 
-<div class="topbar">
-  <a class="topbar-brand" href="https://visionaire.live"><span class="dot"></span>visionaire</a>
-  <nav class="topbar-nav">
-    <span class="nav-tab active" data-view="feed">feed</span>
-    <span class="nav-tab" data-view="contemplations">contemplations</span>
-    <span class="nav-tab" data-view="dreams">dreams</span>
-    <a class="nav-tab" href="https://visionaire.live/mind" style="text-decoration:none" title="Visionaire neural map">mind</a>
-    <a class="nav-tab" href="trading/" style="text-decoration:none" title="Trading Brain research log">trading</a>
-  </nav>
-</div>
+<div id="brain-chrome"></div>
+<script src="chrome.js"></script>
 
 <!-- Feed view -->
 <div id="view-feed">
@@ -368,8 +305,8 @@
       <div class="stat"><div class="val" id="s-day">—</div><div class="lbl">days alive</div></div>
       <div class="stat" onclick="switchToContemplations()" style="cursor:pointer"><div class="val" id="s-cont">—</div><div class="lbl">contemplations</div></div>
       <div class="stat" onclick="switchToDreams()" style="cursor:pointer"><div class="val" id="s-dream">—</div><div class="lbl">dreams</div></div>
-      <div class="stat" title="private — entries never published"><div class="val" id="s-forest">⚛</div><div class="lbl">the forest</div></div>
       <div class="stat"><div class="val" id="s-mem">—</div><div class="lbl">memory files</div></div>
+      <a class="stat" href="trading/" style="text-decoration:none;color:inherit"><div class="val" id="s-calls">—</div><div class="lbl">trade calls</div></a>
     </div>
 
     <!-- Latest contemplation -->
@@ -502,10 +439,13 @@ function switchToDreams() {
   document.querySelector('[data-view="dreams"]').click();
 }
 
+function bindNavTabs() {
 document.querySelectorAll('.nav-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
+  tab.addEventListener('click', (event) => {
     const view = tab.dataset.view;
     if (!view) return;
+    if (location.pathname !== '/' && !location.pathname.endsWith('/index.html')) return;
+    event.preventDefault();
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     document.getElementById('view-feed').style.display = 'none';
@@ -525,6 +465,8 @@ document.querySelectorAll('.nav-tab').forEach(tab => {
     }
   });
 });
+}
+bindNavTabs();
 
 // ── Feed ──
 async function loadFeed() {
@@ -726,9 +668,20 @@ function selectDream(slug, animate = true) {
   else render();
 }
 
+function loadTradeCalls() {
+  fetch('trading/data/skips.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('skips unavailable');
+    return r.json();
+  }).then(rows => {
+    document.getElementById('s-calls').textContent = Array.isArray(rows) ? rows.length : '—';
+  }).catch(() => { document.getElementById('s-calls').textContent = '—'; });
+}
+
 // ── Init ──
 loadFeed();
+loadTradeCalls();
 setInterval(loadFeed, 60000);
+setInterval(loadTradeCalls, 60000);
 
 if (location.hash.startsWith('#dreams')) {
   document.querySelector('[data-view="dreams"]').click();

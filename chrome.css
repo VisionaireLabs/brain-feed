@@ -1,0 +1,83 @@
+/* Shared brain-feed header. Used by / and /trading. */
+
+.topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid #111;
+}
+
+.topbar-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ccc;
+  text-decoration: none;
+}
+
+.topbar-section {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #555;
+  padding-left: 16px;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border-radius: 50%;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { background: #000; }
+  50% { background: #fff; }
+}
+
+.topbar-nav { display: flex; gap: 24px; }
+
+.nav-tab {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #444;
+  cursor: pointer;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  user-select: none;
+  text-decoration: none;
+}
+.nav-tab:hover { color: #777; }
+.nav-tab.active { color: #ccc; border-bottom-color: #555; }
+
+@media (max-width: 680px) {
+  .topbar { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .topbar-nav { width: 100%; justify-content: space-between; gap: 12px; }
+  .nav-tab { letter-spacing: 1.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; background: #fff; }
+}
