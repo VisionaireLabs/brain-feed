@@ -22,5 +22,113 @@
   "status": "skip",
   "score": "missed",
   "move_24h_pct": 15.86
+ },
+ {
+  "date": "2026-12-30",
+  "hour": "17:50",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 946.681884765625,
+  "reason": "+16% 24h but tracked whales 27 buys vs 116 sells in 24h; 1h net buy is a single $9.7k wallet (A fails, B concentrated).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "missed",
+  "move_24h_pct": 11.22
+ },
+ {
+  "date": "2026-12-30",
+  "hour": "17:50",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "price_at_decision": 48639.68359375,
+  "reason": "Whale net flow -$208.7k 24h (18 buys vs 44 sells); proven wallets net selling (A fails).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "good no",
+  "move_24h_pct": 5.39
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "09:03",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 976.7471923828125,
+  "reason": "+13% 24h but tracked whales 53 buys vs 133 sells, net -$225.6k 24h; 1h top net buy only 2 wallets $10.7k (A fails, B concentrated). Market-wide whale flow -$330k 1h.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "good no",
+  "move_24h_pct": 2.27
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "09:03",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "price_at_decision": 49708.6953125,
+  "reason": "Whales 28 buys vs 44 sells 24h, net -$6.5k; no proven-wallet consensus (A fails). Same BTC group as ZEC.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "good no",
+  "move_24h_pct": -0.88
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "09:03",
+  "symbol": "NVDAx",
+  "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "price_at_decision": 136.12986755371094,
+  "reason": "-2.6% 24h, whales 2 buys vs 49 sells, net -$12.9k 24h (A fails).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "good no",
+  "move_24h_pct": -0.88
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "13:01",
+  "symbol": "NEAR",
+  "mint": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+  "price_at_decision": 2.644839286804199,
+  "reason": "+15% 24h, whales 8 buys vs 8 sells, net +$132.2k 24h, but 1h top net buy is a single wallet $56.1k (B concentrated, >50% of flow); Solana pool mcap $8.8M, liq $0.90M, not a large-cap pool. Market-wide whale flow -$29.8k 1h.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": "good no",
+  "move_24h_pct": -2.93
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "17:58",
+  "symbol": "ZEC",
+  "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+  "price_at_decision": 1052.9091088,
+  "reason": "+11.4% 24h but whales 63 buys vs 148 sells, net -$30.3k 24h (A fails); 4h net +$174.8k from only 3 buyers (B concentrated).",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "17:58",
+  "symbol": "BTC",
+  "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "price_at_decision": 51263.030443,
+  "reason": "+5.5% 24h, whales 26 buys vs 39 sells, net -$3.8k 24h (A fails); 1h cbBTC net +$104.3k from 2 buyers (B concentrated). Same BTC group as ZEC.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
+ },
+ {
+  "date": "2026-12-31",
+  "hour": "17:58",
+  "symbol": "SPCX",
+  "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+  "price_at_decision": 151.676768212,
+  "reason": "-2.4% 24h, whales 101 buys vs 53 sells but net only +$16.8k 24h; ~90% of net is a 4h $15.1k flow from 2 buys, zero 1h flow (B concentrated); no proven-wallet win-rate data.",
+  "skipped_by": "two-point check",
+  "status": "skip",
+  "score": null,
+  "move_24h_pct": null
  }
 ]
