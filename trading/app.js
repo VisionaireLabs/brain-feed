@@ -129,7 +129,7 @@ function renderOutcomes(rows) {
       el("td", null, fmtPct(row.move_pct)),
       el("td", null, fmtPct(row.best_pct)),
       el("td", null, fmtPct(row.worst_pct)),
-      el("td", null, String(row.days)),
+      el("td", null, row.days === null || row.days === undefined ? "—" : String(row.days)),
     );
     body.append(tr);
   }

@@ -242,10 +242,20 @@ def public_outcome(row: dict[str, Any], now: datetime) -> dict[str, Any] | None:
     outcome = require_str(row, "outcome")
     if outcome not in OUTCOMES:
         raise ExportError(f"invalid outcome: {outcome}")
-    move = require_number(row, "move_pct")
-    best = require_number(row, "best_pct")
-    worst = require_number(row, "worst_pct")
-    days = require_number(row, "days")
+    # The tracker omits all measurements only for open entries without closed candles.
+    # Publish null rather than inventing a move; every other shape stays strictly validated.
+    measurements = ("move_pct", "best_pct", "worst_pct", "days")
+    if (
+        outcome == "open"
+        and row.get("note") == "no closed candles yet"
+        and not any(key in row for key in measurements)
+    ):
+        move = best = worst = days = None
+    else:
+        move = require_number(row, "move_pct")
+        best = require_number(row, "best_pct")
+        worst = require_number(row, "worst_pct")
+        days = require_number(row, "days")
 
     if mentions_blocked_token(symbol, row.get("note"), row.get("reason")):
         return None
