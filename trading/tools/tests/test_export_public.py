@@ -363,5 +363,97 @@ class ExportPublicTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
 
 
+    def _no_candles_outcome(self, **changes) -> dict:
+        row = {
+            "time": "2026-12-30T08:55+10:00 (Brisbane)",
+            "symbol": "PENDING",
+            "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+            "kind": "skip",
+            "entry": 100.0,
+            "stop_pct": 0.3,
+            "target_pct": 1.0,
+            "outcome": "open",
+            "note": "no closed candles yet",
+        }
+        row.update(changes)
+        return row
+
+    def test_open_outcome_without_closed_candles_does_not_block_export(self) -> None:
+        skips, outcomes, losses = load_sample_arrays()
+        layout_journal(self.journal, skips, outcomes, losses)
+        baseline = run_export(self.journal, self.out, NOW_ALL_OLD)
+        self.assertEqual(baseline.returncode, 0, baseline.stderr)
+        before = read_published(self.out)
+
+        pending = self._no_candles_outcome(wallet=PLANTED_WALLET, balance=1000)
+        young = self._no_candles_outcome(time="2027-01-01T12:00+10:00", symbol="YOUNG")
+        blocked = self._no_candles_outcome(symbol=TOKEN_WORD)
+        blocked_reason = self._no_candles_outcome(symbol="BLOCKED", reason=TOKEN_WORD)
+        zero = dict(outcomes[0])
+        zero.update(symbol="ZERO", move_pct=0, best_pct=0, worst_pct=0, days=0)
+        layout_journal(
+            self.journal, skips,
+            outcomes + [pending, young, blocked, blocked_reason, zero], losses,
+        )
+        result = run_export(self.journal, self.out, NOW_ALL_OLD)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        published = read_published(self.out)
+        self.assertEqual(published["skips"], before["skips"])
+        self.assertEqual(published["losses"], before["losses"])
+        self.assertEqual(published["outcomes"][:-2], before["outcomes"])
+        self.assertEqual(
+            published["outcomes"][-2],
+            {
+                "date": "2026-12-30",
+                "hour": "08:55",
+                "symbol": "PENDING",
+                "mint": pending["mint"],
+                "status": "skip",
+                "outcome": "open",
+                "move_pct": None,
+                "best_pct": None,
+                "worst_pct": None,
+                "days": None,
+            },
+        )
+        self.assertEqual(published["outcomes"][-1]["symbol"], "ZERO")
+        for key in ("move_pct", "best_pct", "worst_pct", "days"):
+            self.assertEqual(published["outcomes"][-1][key], 0)
+
+    def test_invalid_outcome_measurements_still_fail_closed(self) -> None:
+        skips, outcomes, losses = load_sample_arrays()
+        cases = []
+        for outcome in ("hit target", "hit stop", "unknown"):
+            cases.append(self._no_candles_outcome(outcome=outcome))
+        for note in (None, "", "another note", ["no closed candles yet"]):
+            cases.append(self._no_candles_outcome(note=note))
+        unmarked = self._no_candles_outcome()
+        del unmarked["note"]
+        cases.append(unmarked)
+
+        for key in ("move_pct", "best_pct", "worst_pct", "days"):
+            for value in (None, "bad", True):
+                invalid = dict(outcomes[0])
+                invalid[key] = value
+                cases.append(invalid)
+            missing = dict(outcomes[0])
+            del missing[key]
+            cases.append(missing)
+            # A no-candles marker must not excuse partial or contradictory data.
+            for value in (None, "bad", 0):
+                cases.append(self._no_candles_outcome(**{key: value}))
+        cases.append(self._no_candles_outcome(kind="invalid"))
+        cases.append(self._no_candles_outcome(time="yesterday"))
+        cases.append(self._no_candles_outcome(symbol=PLANTED_WALLET))
+
+        for case in cases:
+            with self.subTest(case=case):
+                layout_journal(self.journal, skips, outcomes + [case], losses)
+                result = run_export(self.journal, self.out, NOW_ALL_OLD)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual((self.out / "skips.json").read_text(encoding="utf-8"), "KEEP\n")
+                self.assertFalse((self.out / "outcomes.json").exists())
+                self.assertFalse((self.out / "losses.json").exists())
+
 if __name__ == "__main__":
     unittest.main()
