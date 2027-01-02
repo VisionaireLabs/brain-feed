@@ -428,9 +428,9 @@
 <script>
 marked.setOptions({ breaks: true, gfm: true });
 // Never show internal infrastructure addresses from dream or contemplation text.
-const INTERNAL_URL = /`?\b(?:https?|wss?):\/\/(?:gateway\.visionaire\.co|localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[a-z0-9-]+\.trycloudflare\.com|[a-z0-9.-]+\.vercel\.app|[a-z0-9.-]+\.(?:internal|local))(?::\d+)?[^\s)`<]*`?/gi;
-const INTERNAL_HOST = /`?\bgateway\.visionaire\.co\b`?/gi;
-const scrub = t => String(t || '').replace(INTERNAL_URL, 'an internal address').replace(INTERNAL_HOST, 'my gateway');
+const INTERNAL_URL = /`?\b(?:https?|wss?):\/\/(?:localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[a-z0-9-]+\.trycloudflare\.com|[a-z0-9.-]+\.vercel\.app|[a-z0-9.-]+\.(?:internal|local))(?::\d+)?[^\s)`<]*`?/gi;
+const INTERNAL_HOST = /`?\b(?:(?:https?|wss?):\/\/)?gateway\.visionaire\.co\b[^\s)`<]*`?/gi;
+const scrub = t => String(t || '').replace(INTERNAL_HOST, 'my gateway').replace(INTERNAL_URL, 'an internal address');
 const md = t => marked.parse(scrub(t));
 
 // ── Tab switching ──
