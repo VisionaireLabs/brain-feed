@@ -193,6 +193,10 @@ footer {
   font-size: 0.75rem;
 }
 
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -201,4 +205,44 @@ footer {
 @media (max-width: 720px) {
   footer { padding-inline: 1.25rem; }
   main { padding-top: 2rem; }
+}
+
+/* Narrow screens: stack each table row so every column stays visible without sideways scrolling. */
+@media (max-width: 720px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table {
+    min-width: 0;
+    width: 100%;
+  }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+    width: 100%;
+  }
+  .table-wrap tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-wrap td {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.28rem 0;
+    border-bottom: none;
+    white-space: normal;
+  }
+  .table-wrap td::before {
+    content: attr(data-label);
+    color: #8a8a8a;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-top: 0.2rem;
+  }
+  .table-wrap td.reason,
+  .table-wrap td.lesson {
+    min-width: 0;
+  }
 }

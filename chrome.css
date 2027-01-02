@@ -35,7 +35,7 @@
   font-weight: 400;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #555;
+  color: #8a8a8a;
   padding-left: 16px;
 }
 
@@ -71,8 +71,10 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.nav-tab:hover,
-.log-nav a:hover { color: #ccc; }
+@media (hover: hover) {
+  .nav-tab:hover,
+  .log-nav a:hover { color: #ccc; }
+}
 .nav-tab.active,
 .log-nav a[aria-current="page"] { color: #ccc; border-bottom-color: #555; }
 
@@ -99,4 +101,30 @@
 /* Monochrome links everywhere, including URLs inside dream and contemplation text. */
 a, a:visited { color: inherit; }
 a { text-decoration-color: #555; text-underline-offset: 3px; }
-a:hover { text-decoration-color: #ccc; }
+@media (hover: hover) {
+  a:hover { text-decoration-color: #ccc; }
+}
+
+/* Responsive audit: tap targets at least 32px, labels stay on one line. */
+.nav-tab,
+.log-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+.topbar-brand {
+  min-height: 32px;
+}
+
+/* One active item per nav row. Visited links must not inherit the brighter body colour. */
+.nav-tab:visited,
+.log-nav a:visited { color: #777; }
+.nav-tab.active,
+.nav-tab.active:visited,
+.log-nav a[aria-current="page"],
+.log-nav a[aria-current="page"]:visited { color: #ccc; border-bottom-color: #555; }
+.nav-tab:focus:not(:focus-visible),
+.log-nav a:focus:not(:focus-visible) { outline: none; }
