@@ -427,6 +427,11 @@
 
 <script>
 marked.setOptions({ breaks: true, gfm: true });
+// Never show internal infrastructure addresses from dream or contemplation text.
+const INTERNAL_URL = /`?\b(?:https?|wss?):\/\/(?:gateway\.visionaire\.co|localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[a-z0-9-]+\.trycloudflare\.com|[a-z0-9.-]+\.vercel\.app|[a-z0-9.-]+\.(?:internal|local))(?::\d+)?[^\s)`<]*`?/gi;
+const INTERNAL_HOST = /`?\bgateway\.visionaire\.co\b`?/gi;
+const scrub = t => String(t || '').replace(INTERNAL_URL, 'an internal address').replace(INTERNAL_HOST, 'my gateway');
+const md = t => marked.parse(scrub(t));
 
 // ── Tab switching ──
 let contLoaded = false;
@@ -487,7 +492,7 @@ async function loadFeed() {
     if (lc && lc.content) {
       document.getElementById('section-contemplation').style.display = '';
       const preview = document.getElementById('cont-preview');
-      preview.innerHTML = `<div class="cont-preview-day">${lc.day}</div>` + marked.parse(lc.content);
+      preview.innerHTML = `<div class="cont-preview-day">${lc.day}</div>` + md(lc.content);
     }
 
     // The forest — always present, static, private (no entries shown)
@@ -502,7 +507,7 @@ async function loadFeed() {
         document.getElementById('section-dream').style.display = '';
         const dp = document.getElementById('dream-preview');
         const dreamBody = ld.content.replace(/^#[^\n]*\n\n?/, '');
-        dp.innerHTML = `<div class="cont-preview-day">${ld.dateFormatted} · ${ld.time}</div>` + marked.parse(dreamBody);
+        dp.innerHTML = `<div class="cont-preview-day">${ld.dateFormatted} · ${ld.time}</div>` + md(dreamBody);
       }
     } catch(e) { /* dreams optional */ }
 
@@ -515,7 +520,7 @@ async function loadFeed() {
             <span class="feed-tag">${i.type}</span>
             <span class="feed-time">${i.time}</span>
           </div>
-          <div class="feed-text">${i.preview || i.content || i.summary || ''}</div>
+          <div class="feed-text">${scrub(i.preview || i.content || i.summary || '')}</div>
         </div>
       `).join('');
     }
@@ -597,7 +602,7 @@ function selectEntry(slug, animate = true) {
 
   const el = document.getElementById('cont-body');
   const render = () => {
-    el.innerHTML = marked.parse(entry.content);
+    el.innerHTML = md(entry.content);
     el.classList.remove('fading');
     document.querySelector('.cont-reading').scrollTop = 0;
   };
@@ -659,7 +664,7 @@ function selectDream(slug, animate = true) {
 
   const el = document.getElementById('dream-body');
   const render = () => {
-    el.innerHTML = marked.parse(entry.content);
+    el.innerHTML = md(entry.content);
     el.classList.remove('fading');
     document.querySelector('#view-dreams .cont-reading').scrollTop = 0;
   };
