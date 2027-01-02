@@ -1,6 +1,6 @@
 # feed.json Entry Schema
 
-Every entry in `feed.json` **must** have all four required fields. The CI validator (`scripts/validate-feed.sh`) enforces this on every push.
+Every entry in `feed.json` **must** have all four required fields. CI (`.github/workflows/ci.yml`) enforces this on every push.
 
 ## Required Fields
 
