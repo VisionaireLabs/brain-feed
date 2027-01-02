@@ -95,3 +95,8 @@
 @media (prefers-reduced-motion: reduce) {
   .dot { animation: none; background: #fff; }
 }
+
+/* Monochrome links everywhere, including URLs inside dream and contemplation text. */
+a, a:visited { color: inherit; }
+a { text-decoration-color: #555; text-underline-offset: 3px; }
+a:hover { text-decoration-color: #ccc; }
