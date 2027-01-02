@@ -214,17 +214,6 @@
   .footer .sep { margin: 0 4px; color: #999; opacity: 0.6; user-select: none; }
   @media (max-width: 639px) { .footer { margin-top: 64px; padding-top: 24px; } }
 
-  .read-all {
-    font-size: 10px;
-    color: #777;
-    text-decoration: none;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 0.15s;
-  }
-  .read-all:hover { color: #bbb; }
-
   /* ── Contemplations view ── */
   .cont-layout { display: flex; flex: 1; min-height: 0; }
 
@@ -479,11 +468,7 @@ async function loadFeed() {
     const r = await fetch('feed.json?t=' + Date.now());
     const d = await r.json();
 
-    document.getElementById('s-cont').textContent = d.stats?.contemplations ?? d.stats?.contemplationCount ?? 0;
-    // Live dream count from dreams/data.json
-    fetch('dreams/data.json?t=' + Date.now()).then(r => r.json()).then(dreams => {
-      document.getElementById('s-dream').textContent = Array.isArray(dreams) ? dreams.length : 358;
-    }).catch(() => { document.getElementById('s-dream').textContent = 358; });
+    document.getElementById('s-cont').textContent = d.stats?.contemplations ?? 0;
     document.getElementById('s-mem').textContent = d.stats?.memories || 0;
     document.getElementById('s-day').textContent = d.stats?.daysAlive || Math.floor((Date.now() - new Date('2024-11-24')) / 86400000);
 
@@ -498,10 +483,10 @@ async function loadFeed() {
     // The forest — always present, static, private (no entries shown)
     document.getElementById('section-forest').style.display = '';
 
-    // Latest dream — fetch separately since it's not in feed.json yet
     try {
       const dr = await fetch('dreams/data.json?t=' + Date.now());
       const dreams = await dr.json();
+      document.getElementById('s-dream').textContent = Array.isArray(dreams) ? dreams.length : '—';
       if (dreams && dreams.length > 0) {
         const ld = dreams[0];
         document.getElementById('section-dream').style.display = '';
@@ -509,7 +494,7 @@ async function loadFeed() {
         const dreamBody = ld.content.replace(/^#[^\n]*\n\n?/, '');
         dp.innerHTML = `<div class="cont-preview-day">${ld.dateFormatted} · ${ld.time}</div>` + md(dreamBody);
       }
-    } catch(e) { /* dreams optional */ }
+    } catch(e) { document.getElementById('s-dream').textContent = '—'; }
 
     // Activity feed
     if (d.feed && d.feed.length > 0) {
