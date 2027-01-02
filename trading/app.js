@@ -73,14 +73,14 @@ function renderDecisions(rows) {
   for (const row of rows) {
     const tr = document.createElement("tr");
     tr.append(
-      el("td", null, `${row.date} ${row.hour}`),
-      el("td", null, row.symbol),
-      el("td", null, row.status),
-      el("td", null, row.skipped_by),
-      el("td", { className: "reason" }, row.reason),
-      el("td", { className: gradeClass(row.score) }, gradeLabel(row.score)),
-      el("td", null, fmtPct(row.move_24h_pct)),
-      el("td", null, fmtPrice(row.price_at_decision)),
+      el("td", { "data-label": "When (Brisbane)" }, `${row.date} ${row.hour}`),
+      el("td", { "data-label": "Symbol" }, row.symbol),
+      el("td", { "data-label": "Status" }, row.status),
+      el("td", { "data-label": "Skipped by" }, row.skipped_by),
+      el("td", { className: "reason", "data-label": "Reason" }, row.reason),
+      el("td", { className: gradeClass(row.score), "data-label": "Grade" }, gradeLabel(row.score)),
+      el("td", { "data-label": "24h move" }, fmtPct(row.move_24h_pct)),
+      el("td", { "data-label": "Price at decision" }, fmtPrice(row.price_at_decision)),
     );
     body.append(tr);
   }
@@ -122,14 +122,14 @@ function renderOutcomes(rows) {
   for (const row of rows) {
     const tr = document.createElement("tr");
     tr.append(
-      el("td", null, `${row.date} ${row.hour}`),
-      el("td", null, row.symbol),
-      el("td", null, row.status),
-      el("td", null, row.outcome),
-      el("td", null, fmtPct(row.move_pct)),
-      el("td", null, fmtPct(row.best_pct)),
-      el("td", null, fmtPct(row.worst_pct)),
-      el("td", null, row.days === null || row.days === undefined ? "—" : String(row.days)),
+      el("td", { "data-label": "When (Brisbane)" }, `${row.date} ${row.hour}`),
+      el("td", { "data-label": "Symbol" }, row.symbol),
+      el("td", { "data-label": "Status" }, row.status),
+      el("td", { "data-label": "Outcome" }, row.outcome),
+      el("td", { "data-label": "Move" }, fmtPct(row.move_pct)),
+      el("td", { "data-label": "Best" }, fmtPct(row.best_pct)),
+      el("td", { "data-label": "Worst" }, fmtPct(row.worst_pct)),
+      el("td", { "data-label": "Days held" }, row.days === null || row.days === undefined ? "—" : String(row.days)),
     );
     body.append(tr);
   }
@@ -153,12 +153,12 @@ function renderLosses(rows) {
   for (const row of rows) {
     const tr = document.createElement("tr");
     tr.append(
-      el("td", null, `${row.date} ${row.hour}`),
-      el("td", null, row.symbol),
-      el("td", null, row.pattern),
-      el("td", null, row.source),
-      el("td", null, fmtPct(row.move_pct)),
-      el("td", { className: "lesson" }, row.lesson),
+      el("td", { "data-label": "When (Brisbane)" }, `${row.date} ${row.hour}`),
+      el("td", { "data-label": "Symbol" }, row.symbol),
+      el("td", { "data-label": "Pattern" }, row.pattern),
+      el("td", { "data-label": "Source" }, row.source),
+      el("td", { "data-label": "Move" }, fmtPct(row.move_pct)),
+      el("td", { className: "lesson", "data-label": "Lesson" }, row.lesson),
     );
     body.append(tr);
   }
@@ -170,8 +170,7 @@ async function boot() {
   window.addEventListener("hashchange", () => {
     const name = pageFromHash();
     showPage(name);
-    const heading = document.querySelector(`#page-${name} h1`);
-    if (heading) heading.focus();
+    // Do not move focus on tab change: Safari draws a focus rectangle around the heading after a tap.
   });
   try {
     const [skips, outcomes, losses] = await Promise.all([
